@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "Reset filters",
+  "name": "91ef0c1608b20c9c5bd9",
+  "options": {
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "b6589fc6ab0dc82cf120",
+    "sections": {
+      "b6589fc6ab0dc82cf120": {
+        "visualContainers": {
+          "d0f43b14514f760f647f": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          }
+        }
+      },
+      "356a192b7913b04c5457": {
+        "visualContainers": {
+          "761b2ebbc213374f9568": {
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

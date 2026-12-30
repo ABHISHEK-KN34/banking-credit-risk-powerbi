@@ -1,0 +1,17 @@
+Client count = COUNTROWS(Clients)
+
+Defaults = SUM(Clients[Outcome])
+
+Default rate = DIVIDE([Defaults], [Client count])
+
+Workload = DIVIDE([Client count], CALCULATE([Client count], REMOVEFILTERS('Status')))
+
+Coverage = DIVIDE([Defaults], CALCULATE([Defaults], REMOVEFILTERS('Status')))
+
+Prior delays = AVERAGE(Clients[PriorMonths])
+
+Avg bill = AVERAGE(Clients[Statement])
+
+Avg paid = AVERAGE(Clients[Payment])
+
+Scope = IF(ISEMPTY(Clients), "No matches - clear filters", IF(ISFILTERED(Limits[Band]), CONCATENATEX(VALUES(Limits[Band]), Limits[Band], ", "), "All limits") & "  /  " & SELECTEDVALUE('Status'[Delay], "All or multiple groups"))

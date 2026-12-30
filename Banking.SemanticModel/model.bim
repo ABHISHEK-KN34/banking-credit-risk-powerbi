@@ -1,0 +1,252 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Clients\",\"Status\",\"Limits\",\"DataRoot\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataRoot",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\Portfolio\\banking-credit-risk-powerbi\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "144ede82-ced4-46bc-ab60-aee94f373ecc"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "9131052d-be43-47c6-be78-a86211485d0d",
+        "fromColumn": "StatusKey",
+        "fromTable": "Clients",
+        "toColumn": "StatusKey",
+        "toTable": "Status"
+      },
+      {
+        "name": "49f19a1b-4435-46c6-b338-eec274c3c7cb",
+        "fromColumn": "BandKey",
+        "fromTable": "Clients",
+        "toColumn": "BandKey",
+        "toTable": "Limits"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Clients",
+        "columns": [
+          {
+            "name": "ClientID",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "a12d21f2-ab65-4bc5-bd77-ba9303b866ea",
+            "sourceColumn": "ClientID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CreditLimit",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "9d9e114a-1832-4e8d-afa3-2e3e888fbc89",
+            "sourceColumn": "CreditLimit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StatusKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "0807493c-faae-4a8e-b4f0-61479b0eefd7",
+            "sourceColumn": "StatusKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BandKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "b9f37b77-d7a4-4926-85a7-ae783a9da217",
+            "sourceColumn": "BandKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Statement",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "3e42e869-322a-457e-b47a-37e779d4fb37",
+            "sourceColumn": "Statement",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Payment",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "fe4de068-141f-4e86-9288-7002d3305b1e",
+            "sourceColumn": "Payment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PriorMonths",
+            "dataType": "int64",
+            "lineageTag": "f8b99585-6aac-4bee-bdc6-a7ef05b1d393",
+            "sourceColumn": "PriorMonths",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Outcome",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "2eaa3897-5b58-4b86-ab86-86161585def7",
+            "sourceColumn": "Outcome",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "a0e4db6b-ecb2-421c-8e82-f88036627b8b",
+        "measures": [
+          {
+            "name": "Client count",
+            "expression": "COUNTROWS(Clients)",
+            "formatString": "#,0",
+            "lineageTag": "8c9bd671-e177-49e6-a775-0eb2b92ba85a"
+          },
+          {
+            "name": "Defaults",
+            "expression": "SUM(Clients[Outcome])",
+            "formatString": "#,0",
+            "lineageTag": "4c6b0937-ae42-4dcf-b77c-fa8b20202429"
+          },
+          {
+            "name": "Default rate",
+            "expression": "DIVIDE([Defaults], [Client count])",
+            "formatString": "0.00%",
+            "lineageTag": "4b77f384-b640-4681-8911-20a4614bfb71"
+          },
+          {
+            "name": "Workload",
+            "expression": "DIVIDE([Client count], CALCULATE([Client count], REMOVEFILTERS('Status')))",
+            "formatString": "0.00%",
+            "lineageTag": "d8855e19-3740-41e5-be84-1a3a7403761f"
+          },
+          {
+            "name": "Coverage",
+            "expression": "DIVIDE([Defaults], CALCULATE([Defaults], REMOVEFILTERS('Status')))",
+            "formatString": "0.00%",
+            "lineageTag": "2c43a29b-6b6a-4134-af75-02b2ec48f5cb"
+          },
+          {
+            "name": "Prior delays",
+            "expression": "AVERAGE(Clients[PriorMonths])",
+            "formatString": "0.00",
+            "lineageTag": "c88ed64f-7e8e-451d-ba49-a33b20c0dcc1"
+          },
+          {
+            "name": "Avg bill",
+            "expression": "AVERAGE(Clients[Statement])",
+            "formatString": "#,0",
+            "lineageTag": "4f193c26-3322-4fae-abdc-29855a82eb00"
+          },
+          {
+            "name": "Avg paid",
+            "expression": "AVERAGE(Clients[Payment])",
+            "formatString": "#,0",
+            "lineageTag": "a4528d95-e306-46f7-8950-3b074d209d8b"
+          },
+          {
+            "name": "Scope",
+            "expression": "IF(ISEMPTY(Clients), \"No matches - clear filters\", IF(ISFILTERED(Limits[Band]), CONCATENATEX(VALUES(Limits[Band]), Limits[Band], \", \"), \"All limits\") & \"  /  \" & SELECTEDVALUE('Status'[Delay], \"All or multiple groups\"))",
+            "lineageTag": "cb740084-3f64-4aaf-ab44-ccee521e550a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Clients",
+            "mode": "import",
+            "source": {
+              "expression": "let Source = Csv.Document(File.Contents(DataRoot & \"\\Clients.csv\"),[Delimiter=\",\", Encoding=65001]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"ClientID\", Int64.Type},{\"CreditLimit\", Int64.Type},{\"StatusKey\", Int64.Type},{\"BandKey\", Int64.Type},{\"Statement\", Int64.Type},{\"Payment\", Int64.Type},{\"PriorMonths\", Int64.Type},{\"Outcome\", Int64.Type}}) in Typed",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Status",
+        "columns": [
+          {
+            "name": "StatusKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "e2aeca50-f1e8-4948-8a5f-6a1ad8b140f8",
+            "sourceColumn": "StatusKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Delay",
+            "dataType": "string",
+            "lineageTag": "9668e01c-1aba-476c-be30-96a7453224b6",
+            "sortByColumn": "StatusKey",
+            "sourceColumn": "Delay",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d9954766-cd1e-4504-b6e2-b424274ce1d5",
+        "partitions": [
+          {
+            "name": "Status",
+            "mode": "import",
+            "source": {
+              "expression": "let Source = Csv.Document(File.Contents(DataRoot & \"\\Status.csv\"),[Delimiter=\",\", Encoding=65001]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"StatusKey\", Int64.Type},{\"Delay\", type text}}) in Typed",
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Limits",
+        "columns": [
+          {
+            "name": "BandKey",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "0b6f7b70-fade-4c42-bd89-484fa453d461",
+            "sourceColumn": "BandKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Band",
+            "dataType": "string",
+            "lineageTag": "fcd12af6-3e4d-45aa-88aa-e5f944d37845",
+            "sortByColumn": "BandKey",
+            "sourceColumn": "Band",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "118f8cc3-4e19-4828-be4e-d9dbaa403131",
+        "partitions": [
+          {
+            "name": "Limits",
+            "mode": "import",
+            "source": {
+              "expression": "let Source = Csv.Document(File.Contents(DataRoot & \"\\Limits.csv\"),[Delimiter=\",\", Encoding=65001]), Headers = Table.PromoteHeaders(Source), Typed = Table.TransformColumnTypes(Headers,{{\"BandKey\", Int64.Type},{\"Band\", type text}}) in Typed",
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
